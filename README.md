@@ -1,6 +1,10 @@
 <p align="center"><img src="assets/banner.svg" alt="Context Library" width="560"></p>
 
-Turn documentation websites and PDFs into a Markdown library that your app's agent reads instead of searching the web. It works offline and covers only what your app needs.
+# Context Library
+
+Context Library is an open source agent skill that turns documentation websites, PDFs, and folders of Markdown files into a compact Markdown library. Use it when building an app whose agent needs to answer questions from specific documentation. The library works offline and covers only what your app needs.
+
+It supports Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot, OpenCode, Windsurf, and other agents.
 
 ```sh
 npx skills add ryukk15/context-library --skill context-library
@@ -18,9 +22,9 @@ library/
 
 A script collects the pages. The model writes the entries. A checker confirms every page is used, skipped with a reason, or reported missing, and that exact values (commands, numbers, names) match the source. Add sources later and the earlier ones are kept.
 
-`connect.py` writes a short block into `AGENTS.md` (and imports it from `CLAUDE.md`), so Claude Code, Codex and other agents that read `AGENTS.md` find the library.
+The app's agent reads the indexes and relevant entries using file reading and text search.
 
-## Installation (30-second setup)
+## Installation
 
 Pick one method per agent. A plugin updates itself. `npx skills` copies editable files into your project, and you update them by hand.
 
@@ -87,9 +91,9 @@ In your project, tell your agent:
 
 It asks for anything missing, collects the pages, writes the entries, checks that nothing was dropped, and tells you what it covers. You can also point it at a PDF or a folder of Markdown files.
 
-### 3. Bam, your agent reads it
+### 3. Let your agent use the library
 
-The skill finishes by connecting your agents. It writes a short block into `AGENTS.md` and imports it from `CLAUDE.md`, so Claude Code, Codex, and any agent that reads `AGENTS.md` answers from `library/` and says so when nothing covers a question. Add more sources any time by asking again; earlier ones are kept.
+The skill finishes by running `connect.py`, which writes a short block into `AGENTS.md` and imports it from `CLAUDE.md`, so Claude Code, Codex, and any agent that reads `AGENTS.md` answers from `library/` and says so when nothing covers a question. Add more sources any time by asking again; earlier ones are kept.
 
 ## Learn more
 
